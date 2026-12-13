@@ -157,69 +157,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
-
-    @keyframes kenBurnsGentle {
-      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.05) translate3d(-1%, -1%, 0); }
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.75; }
-      50% { transform: translateY(-10px) translateX(6px); opacity: 1; }
-    }
-    @keyframes driftMist {
-      0%, 100% { transform: translateX(0px); opacity: 0.35; }
-      50% { transform: translateX(-18px); opacity: 0.6; }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(0.95); opacity: 0.45; }
-      50% { transform: scale(1.12); opacity: 0.85; }
-    }
-    @keyframes twinkleSpark {
-      0%, 100% { transform: scale(0.7); opacity: 0.3; }
-      50% { transform: scale(1.25); opacity: 0.95; }
-    }
-
-    .anim-kenburns {
-      animation: kenBurnsGentle 14s ease-in-out infinite;
-    }
-    .anim-float {
-      animation: floatSlow 5.5s ease-in-out infinite;
-    }
-    .anim-mist {
-      animation: driftMist 8s ease-in-out infinite;
-    }
-    .anim-glow {
-      animation: pulseGlow 4s ease-in-out infinite;
-    }
-    .anim-spark {
-      animation: twinkleSpark 3.2s ease-in-out infinite;
-    }
-    .motion-paused .anim-kenburns,
-    .motion-paused .anim-float,
-    .motion-paused .anim-mist,
-    .motion-paused .anim-glow,
-    .motion-paused .anim-spark {
-      animation-play-state: paused !important;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .anim-kenburns, .anim-float, .anim-mist, .anim-glow, .anim-spark {
-        animation: none !important;
-      }
-    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div id="story-root" class="min-h-[1024px] bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Top Story Bar -->
     <header class="border-b border-light-outline-variant bg-light-surface-container-low">
-      <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="max-w-3xl mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-sm">
           <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_stories</span>
           </span>
-        <div class="flex flex-col">
+          <div class="flex flex-col">
             <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="brandTitle">حكايات قرية الندى</span>
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm" data-i18n="brandSubtitle">قصة مصوّرة متكاملة في صفحة واحدة</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm" data-i18n="brandSubtitle">قصة قصيرة في صفحة واحدة</span>
           </div>
         </div>
 
@@ -232,19 +183,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-body-lg" aria-hidden="true">translate</span>
             <span id="lang-label" data-design-text-token="label-lg">English</span>
           </button>
-          <button id="toggle-motion-btn" type="button" data-component-id="button-motion-toggle" data-component-type="button" data-component-variant="secondary" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change font-body text-label-lg">
-            <span id="motion-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">pause_circle</span>
-            <span id="motion-label" data-design-text-token="label-lg">إيقاف الحركة</span>
-          </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Story Container -->
-    <main class="max-w-5xl mx-auto px-gutter-xl py-section flex flex-col gap-section">
-      <!-- Title & Story Elements Card -->
-      <section class="flex flex-col gap-gutter-lg">
-        <div class="flex flex-col gap-gutter-sm">
+    <!-- Main Single-Piece Story -->
+    <main class="max-w-3xl mx-auto px-gutter-xl py-section">
+      <article class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
           <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant">
             <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">kid_star</span>
             <span class="font-body text-label-md" data-design-text-token="label-md" data-i18n="ageBadge">مناسبة للأعمار ١٠ – ١٢ سنة</span>
@@ -252,283 +198,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg" data-i18n="storyTitle">
             القنفذُ سِراجٌ وفانوسُ الوادي
           </h1>
-          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg" data-i18n="storyIntro">
-            حكايةٌ عن الفضول والعمل الجماعي، وكيف أنقذ تعاونُ صديقينِ مختلفينِ قريةً كاملةً قبل حلولِ الظلام.
+        </header>
+
+        <div class="flex flex-col gap-gutter-md">
+          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="p1">
+            في أمسيةٍ خريفيةٍ دافئةٍ قبل غروب الشمس بساعة، كانت قريةُ «الندى» الهادئةُ عند حافةِ غابةِ الصنوبر تستعدُّ لاستقبالِ المساء، حين يبدأُ الضبابُ الخفيفُ بالنزولِ فوق النهرِ الصغيرِ والجسرِ الخشبيّ العتيق. هناك، على درابزينِ الجسر، كان القنفذُ سِراجٌ يرتّبُ حقيبتَهُ الجلديةَ المليئةَ بالمساميرِ والخيوطِ، وبجوارهِ وقفت صديقتُهُ العصفورةُ ريم تراقبُ قرصَ الشمسِ وهو يميلُ نحو الغروب. وفي كلّ مساء، كان «فانوسُ الجسر» النحاسيُّ الكبيرُ يضيءُ ليُرشدَ حيواناتِ الغابةِ العائدةَ إلى بيوتها قبل حلولِ الظلام.
+          </p>
+
+          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="p2">
+            وفجأةً، هبّت نسمةٌ باردةٌ من أعالي الوادي، فارتعشَ ضوءُ الفانوسِ ثمّ انطفأ تماماً! وسرعان ما تسلّل الضبابُ الكثيفُ فوق الجسر، فسمع الصديقانِ همساً خائفاً من الضفةِ الأخرى؛ لقد ضلّت صغارُ السناجبِ طريقَ العودةِ إلى أوكارها. حاول سِراجٌ إشعالَ الفانوسِ بأعوادِ الجوزِ اليابسةِ، بينما رفرفَت ريمُ بجناحيها لتحميَ الشرارةَ، لكنّ الريحَ الباردةَ أطفأتها في كلّ مرّة.
+          </p>
+
+          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="p3">
+            عندئذٍ اقتربَ الجدُّ حكيمٌ، وهو سلحفاةٌ عجوزٌ يعرفُ أسرارَ الوادي، وقالَ بهدوء: «في أعلى شجرةِ الصنوبرِ العجوز، تُحفظُ بلّورةُ العسلِ الذهبية؛ فهي تختزنُ ضوءَ النهارِ ولا تنطفئ بالريح». غيرَ أنّ مشكلةً جديدةً ظهرت أمامهما؛ فسِراجٌ لا يقدرُ على تسلّقِ الشجرةِ العاليةِ، وريمُ صغيرةٌ لا تقوى على حملِ البلّورةِ وحدها!
+          </p>
+
+          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="p4">
+            فكّر الصديقانِ معاً وقرّرا التعاونَ وتوزيعَ الأدوار: أخرجَ سِراجٌ خيطاً متيناً من لحاءِ الشجر، فحملتْه ريمُ وحلّقت إلى الغصنِ العالي لتربطَ البلّورةَ بإحكام، ثمّ أمسكَ سِراجٌ بالطرفِ الآخرِ من الأرضِ وأنزلَها ببطءٍ وأمان، ووضعَها داخلَ الفانوسِ الزجاجيّ المحميّ من الريح.
+          </p>
+
+          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="p5">
+            في اللحظةِ التي أُغلقَ فيها بابُ الفانوس، انبعثَ نورٌ ذهبيٌّ دافئٌ اخترقَ الضبابَ فوق النهر، فابتسمت صغارُ السناجبِ وركضت فوق الجسرِ عائدةً إلى بيوتها سالمة. ولم تنجحِ الخطةُ لأنّ أحدهم كان الأقوى، بل لأنّ كلَّ فردٍ قدّمَ ما يُتقنه: فالجدُّ حكيمٌ قدّمَ الخبرةَ والمعرفة، وريمُ قدّمت القدرةَ على الطيرانِ والوصولِ للأعلى، وسِراجٌ قدّمَ الثباتَ والقدرةَ على الحملِ والتركيب؛ وهكذا صار فانوسُ الجسرِ منذُ ذلك المساءِ رمزاً للتعاونِ في قريةِ الندى.
           </p>
         </div>
-
-        <!-- Story Pillars: Place, Time, Characters -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-          <article class="h-full p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-sm text-light-primary">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
-              <h2 class="font-headline text-title-md" data-design-text-token="title-md" data-i18n="placeTitle">المكان</h2>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="placeBody">
-              قرية «الندى» الهادئة عند حافة غابة الصنوبر، وتحديداً قرب النهر الصغير والجسر الخشبي العتيق.
-            </p>
-          </article>
-
-          <article class="h-full p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-sm text-light-primary">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">wb_twilight</span>
-              <h2 class="font-headline text-title-md" data-design-text-token="title-md" data-i18n="timeTitle">الزمان</h2>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="timeBody">
-              في أمسيةٍ خريفيةٍ دافئةٍ قبل غروب الشمس بساعة، حين يبدأ الضبابُ الخفيفُ بالنزول على الوادي.
-            </p>
-          </article>
-
-          <article class="h-full p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-sm text-light-tertiary">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
-              <h2 class="font-headline text-title-md" data-design-text-token="title-md" data-i18n="charsTitle">الشخصيات</h2>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n-html="charsBody">
-              <strong>سِراج</strong> (قنفذٌ فضوليّ يحبّ الإصلاح)، <strong>ريم</strong> (عصفورةٌ سريعة البديهة)، و<strong>الجدّ حكيم</strong> (سلحفاةٌ عجوز).
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Scene 1: Setting & Characters -->
-      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <div class="lg:col-span-6 relative overflow-hidden bg-light-surface-container-low min-h-64">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-90C-C99Fv5VwYIfN2uofZPWzHlEOIhIKTDpm0m_6HOc12XGzbZyi1MkQ5kWQkp5fg-ZeWBz7P-cpmKMvDCvPaCWSte9Ymxor-vo8Q5CNGUKlrAzG1zfJXbYR9oPHHRsLpMQzsqbaHhMIkGhEjYJ0qwRFK2Ewl6KL0_dH-A4l1HeAAjTmNIamO_Xy7Ml1_yxN9OrjSkb28AdPyIL78xlDd4pxX4DehJg5ifXLF6TBF47VkFhsyzHB2A" alt="قرية الندى عند الغروب مع القنفذ سراج والعصفورة ريم قرب الجسر الخشبي" class="w-full h-full object-cover anim-kenburns" data-stitch-original-src="26322b526a1981f2===../../images/scene_1_village.jpg">
-          <!-- Animated mist & drifting leaf overlay -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-            <ellipse cx="480" cy="290" rx="190" ry="28" fill="#FFF8F6" class="anim-mist"></ellipse>
-            <ellipse cx="180" cy="310" rx="160" ry="22" fill="#FFF8F6" class="anim-mist" style="animation-delay: 2s;"></ellipse>
-            <g class="anim-float" style="transform-box: fill-box; transform-origin: center;">
-              <path d="M120 75 C132 65, 146 72, 140 86 C134 94, 120 88, 120 75 Z" fill="#9A3412" fill-opacity="0.85"></path>
-            </g>
-            <g class="anim-float" style="animation-delay: 1.8s; transform-box: fill-box; transform-origin: center;">
-              <path d="M510 110 C520 102, 532 108, 526 120 C520 126, 510 122, 510 110 Z" fill="#396100" fill-opacity="0.8"></path>
-            </g>
-          </svg>
-          <span class="absolute top-gutter-md right-gutter-md px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-light-on-surface" data-design-text-token="label-md" data-i18n="scene1Badge">
-            المقطع ١ · البداية
-          </span>
-        </div>
-
-        <div class="lg:col-span-6 p-gutter-xl flex flex-col justify-center gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md" data-i18n="scene1Num">٠١</span>
-            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="scene1Title">
-              مساءٌ هادئٌ في قرية الندى
-            </h2>
-          </div>
-          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="scene1P1">
-            عند حافةِ غابةِ الصنوبر، حيث يعبرُ النهرُ الصغيرُ تحت الجسرِ الخشبيّ العتيق، كان القنفذُ سِراجٌ يرتّبُ حقيبتَهُ الجلديةَ المليئةَ بالمساميرِ والخيوط. وبجوارهِ على درابزينِ الجسر، وقفت العصفورةُ ريم تراقبُ قرصَ الشمسِ وهو يميلُ نحو الغروب.
-          </p>
-          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" data-i18n="scene1P2">
-            في كلّ مساء، يضيءُ «فانوسُ الجسر» النحاسيُّ الكبيرُ تلقائيّاً ليُرشدَ حيواناتِ الغابةِ العائدةَ إلى بيوتها قبل أن يغمرَ الضبابُ الخريفيُّ الممرّات.
-          </p>
-        </div>
-      </section>
-
-      <!-- Scene 2: The Problem -->
-      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <div class="lg:col-span-6 p-gutter-xl flex flex-col justify-center gap-gutter-md order-2 lg:order-1">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md" data-i18n="scene2Num">٠٢</span>
-            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="scene2Title">
-              المشكلة: انطفاءُ الفانوس وسط الضباب
-            </h2>
-          </div>
-          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="scene2P1">
-            فجأةً، هبّت نسمةٌ باردةٌ من أعالي الوادي، فارتعشَ ضوءُ الفانوسِ ثمّ انطفأ تماماً! وسرعان ما تسلّل الضبابُ الكثيفُ فوق الجسر، فسمع الصديقانِ همساً خائفاً من الضفةِ الأخرى: لقد ضلّت صغارُ السناجبِ طريقَ العودةِ إلى أوكارها.
-          </p>
-          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">error</span>
-            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md" data-i18n-html="scene2Note">
-              <strong>المحاولة الأولى لم تنجح:</strong> حاول سِراجٌ إشعالَ الفانوسِ بأعوادِ الجوز اليابسة، بينما رفرفَت ريمُ بجناحيها لتحميَ الشرارة، لكنّ الريحَ الباردةَ أطفأتها في كلّ مرّة.
-            </p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 relative overflow-hidden bg-light-surface-container-low min-h-64 order-1 lg:order-2">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVIaRLAJiJ8yX0BcILYifAxGMiPLlwEYSccwtQxy17gLlslhZH_Hpn94wIOAaFbUsgvmdj-D2G30lT2_2GWNtxCgIes4zXYh7XmMOZW89C74K4M7kPGATplUSa5QQCCJz1TCaB4lHHt1SqHv7xqYkUqai6Hu-pU26gNUl6Lvye1nSEu8l8E85kLwwdk0G3oQGYG4FVXGDbN2dmtzW8WC07NpL9aiTP_YymgJGupUTaWBnk6rzNss1j18GvPfqy" alt="ضباب المساء يحيط بالجسر المظلم وصغار السناجب تبحث عن الطريق" class="w-full h-full object-cover anim-kenburns" style="animation-delay: 2s;" data-stitch-original-src="4d30386fe9b33f87===../../images/scene_2_mist_problem.jpg">
-          <!-- Animated swirling mist & dim cold spark -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-            <ellipse cx="320" cy="240" rx="240" ry="38" fill="#FFF8F6" class="anim-mist"></ellipse>
-            <ellipse cx="420" cy="295" rx="210" ry="30" fill="#FFF8F6" class="anim-mist" style="animation-delay: 1.5s;"></ellipse>
-            <circle cx="290" cy="195" r="8" fill="#FFB59F" class="anim-spark" style="transform-box: fill-box; transform-origin: center;"></circle>
-          </svg>
-          <span class="absolute top-gutter-md right-gutter-md px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-light-primary" data-design-text-token="label-md" data-i18n="scene2Badge">
-            المقطع ٢ · المشكلة
-          </span>
-        </div>
-      </section>
-
-      <!-- Scene 3: The Solution (Teamwork) -->
-      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <div class="lg:col-span-6 relative overflow-hidden bg-light-surface-container-low min-h-64">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC75riuo_0Z8y6XanNd9gfuTvSGy5hnltWtpx9DohNRE0wRVArPfnn01rsOlfxAgdrDEQxGGEtAP6BBvsWSbGfSviskRP9stwhffuEY6XK2twgon8KqhCXMGN0KyuMyAbQgsdJLQUWki4-bM6YuYxkXYeNUNu2nJVyNnL-mUNotfcPVStCwC1I3CfS9R8iGpTJOQm03UGQWRTzPnZDPpiQEW1jnE1jgmq7m8DaamAV9aHRKlV2wT9VMgncdPAUmfOJMfmI" alt="ريم تربط خيطاً حول بلورة العسل المضيئة وسراج يسحبها بلطف والجد حكيم يراقب" class="w-full h-full object-cover anim-kenburns" style="animation-delay: 1s;" data-stitch-original-src="b883951aadd51f63===../../images/scene_3_teamwork_solution.jpg">
-          <!-- Animated glowing crystal sparks -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-            <circle cx="315" cy="120" r="24" fill="#FFB59F" fill-opacity="0.35" class="anim-glow" style="transform-box: fill-box; transform-origin: center;"></circle>
-            <circle cx="295" cy="105" r="4" fill="#FFFFFF" class="anim-spark" style="transform-box: fill-box; transform-origin: center;"></circle>
-            <circle cx="338" cy="135" r="3.5" fill="#FFFFFF" class="anim-spark" style="animation-delay: 1.1s; transform-box: fill-box; transform-origin: center;"></circle>
-            <circle cx="312" cy="155" r="3" fill="#FFBDA9" class="anim-spark" style="animation-delay: 2.1s; transform-box: fill-box; transform-origin: center;"></circle>
-          </svg>
-          <span class="absolute top-gutter-md right-gutter-md px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-light-tertiary" data-design-text-token="label-md" data-i18n="scene3Badge">
-            المقطع ٣ · الحلّ
-          </span>
-        </div>
-
-        <div class="lg:col-span-6 p-gutter-xl flex flex-col justify-center gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md" data-i18n="scene3Num">٠٣</span>
-            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="scene3Title">
-              الحلّ: فكرةُ الجدّ وتعاونُ الصديقين
-            </h2>
-          </div>
-          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="scene3P1">
-            اقتربَ الجدّ حكيمٌ بخطواتِهِ الهادئةِ وقال: «في أعلى شجرةِ الصنوبر العجوز، تُحفظُ بلّورةُ العسلِ الذهبية؛ فهي تختزنُ ضوءَ النهارِ ولا تنطفئ بالريح». لكنّ مشكلةً جديدةً ظهرت: سِراجٌ لا يقدرُ على تسلّقِ الشجرة، وريمُ صغيرةٌ لا تقوى على حملِ البلّورة وحدها!
-          </p>
-          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-title-lg text-light-tertiary shrink-0" aria-hidden="true">handshake</span>
-            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md" data-i18n-html="scene3Note">
-              <strong>توزيع الأدوار:</strong> أخرجَ سِراجٌ خيطاً متيناً من لحاء الشجر، فحملتْه ريمُ وحلّقت إلى الغصنِ العالي لتربطَ البلّورةَ بإحكام، ثمّ أمسكَ سِراجٌ بالطرفِ الآخر من الأرض وأنزلَها ببطءٍ وأمان، ووضعَها داخلَ الفانوسِ الزجاجيّ.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Scene 4: Explained Ending -->
-      <section class="rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <div class="lg:col-span-6 p-gutter-xl flex flex-col justify-center gap-gutter-md order-2 lg:order-1">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md" data-i18n="scene4Num">٠٤</span>
-            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="scene4Title">
-              النهاية المفسّرة: نورُ التعاون
-            </h2>
-          </div>
-          <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg" data-i18n="scene4P1">
-            في اللحظةِ التي أُغلقَ فيها بابُ الفانوس، انبعثَ نورٌ ذهبيٌّ دافئٌ اخترقَ الضبابَ فوق النهر، فابتسمت صغارُ السناجبِ وركضت فوق الجسرِ عائدةً إلى بيوتها سالمة.
-          </p>
-          <div class="p-gutter-md rounded bg-light-surface-variant border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-xs text-light-primary">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
-              <h3 class="font-headline text-title-md" data-design-text-token="title-md" data-i18n="endingExplainTitle">لماذا نجح الأصدقاء؟ (تفسير النهاية)</h3>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md" data-i18n-html="endingExplainBody">
-              لم تنجح الخطةُ لأنّ أحدهم كان الأقوى، بل لأنّ كلَّ فردٍ قدّمَ ما يُتقنه: <strong>الجدّ حكيم</strong> قدّم الخبرةَ والمعرفة، و<strong>ريم</strong> قدّمت القدرةَ على الطيرانِ والوصولِ للأعلى، و<strong>سِراج</strong> قدّم الثباتَ والقدرةَ على الحملِ والتركيب. وهكذا صار فانوسُ الجسر رمزاً للتعاون في قرية الندى.
-            </p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 relative overflow-hidden bg-light-surface-container-low min-h-64 order-1 lg:order-2">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXtuNb9A6YfzxjA-bF4lEgAzP4McSOPL43Vfd1U-Ba3y_wh3k8xw27Jeuy52rep8CPvEB_z3PTeRfKF2p15wzqMQ8cjRWioEY3O677kWkn1-Qnxv43Spzqq3dXnESE5ec5z8ULZQbh8nWkwM1oU5vKXlsMico9a9TNmhvqMLrHDhNNgZ9pOdRbw12HC-K-Yv59BZI95DbSsJ0nM98-FVUH_g8FuQK0ZchzJzJFGFRArVWys_gOhBX72hbcqfbkK_0" alt="فانوس الجسر يضيء بنور ذهبي دافئ يهدي السناجب الصغيرة بينما يبتسم الأصدقاء" class="w-full h-full object-cover anim-kenburns" style="animation-delay: 0.5s;" data-stitch-original-src="898cdbf73d6ab53d===../../images/scene_4_lantern_ending.jpg">
-          <!-- Animated warm lantern rays & fireflies -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 640 360" fill="none" aria-hidden="true">
-            <circle cx="320" cy="165" r="70" fill="#FFB59F" fill-opacity="0.22" class="anim-glow" style="transform-box: fill-box; transform-origin: center;"></circle>
-            <circle cx="170" cy="210" r="4" fill="#FFEDE8" class="anim-float"></circle>
-            <circle cx="480" cy="180" r="3.5" fill="#FFEDE8" class="anim-float" style="animation-delay: 1.4s;"></circle>
-            <circle cx="240" cy="110" r="3" fill="#FFBDA9" class="anim-spark" style="transform-box: fill-box; transform-origin: center;"></circle>
-            <circle cx="410" cy="130" r="3.5" fill="#FFBDA9" class="anim-spark" style="animation-delay: 0.9s; transform-box: fill-box; transform-origin: center;"></circle>
-          </svg>
-          <span class="absolute top-gutter-md right-gutter-md px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-light-tertiary" data-design-text-token="label-md" data-i18n="scene4Badge">
-            المقطع ٤ · النهاية
-          </span>
-        </div>
-      </section>
+      </article>
     </main>
   </div>
 
   <script>
     (function () {
-      const root = document.getElementById('story-root');
-      const motionBtn = document.getElementById('toggle-motion-btn');
-      const motionIcon = document.getElementById('motion-icon');
-      const motionLabel = document.getElementById('motion-label');
       const langBtn = document.getElementById('toggle-lang-btn');
       const langLabel = document.getElementById('lang-label');
-
-      let playing = true;
       let currentLang = 'ar';
 
       const copy = {
         ar: {
           docTitle: 'القنفذ سراج وفانوس الوادي',
           brandTitle: 'حكايات قرية الندى',
-          brandSubtitle: 'قصة مصوّرة متكاملة في صفحة واحدة',
+          brandSubtitle: 'قصة قصيرة في صفحة واحدة',
           readTime: '٤ دقائق قراءة',
           langBtnText: 'English',
           langBtnAria: 'Switch language to English',
-          motionPause: 'إيقاف الحركة',
-          motionPlay: 'تشغيل الحركة',
           ageBadge: 'مناسبة للأعمار ١٠ – ١٢ سنة',
           storyTitle: 'القنفذُ سِراجٌ وفانوسُ الوادي',
-          storyIntro: 'حكايةٌ عن الفضول والعمل الجماعي، وكيف أنقذ تعاونُ صديقينِ مختلفينِ قريةً كاملةً قبل حلولِ الظلام.',
-          placeTitle: 'المكان',
-          placeBody: 'قرية «الندى» الهادئة عند حافة غابة الصنوبر، وتحديداً قرب النهر الصغير والجسر الخشبي العتيق.',
-          timeTitle: 'الزمان',
-          timeBody: 'في أمسيةٍ خريفيةٍ دافئةٍ قبل غروب الشمس بساعة، حين يبدأ الضبابُ الخفيفُ بالنزول على الوادي.',
-          charsTitle: 'الشخصيات',
-          charsBody: '<strong>سِراج</strong> (قنفذٌ فضوليّ يحبّ الإصلاح)، <strong>ريم</strong> (عصفورةٌ سريعة البديهة)، و<strong>الجدّ حكيم</strong> (سلحفاةٌ عجوز).',
-          scene1Badge: 'المقطع ١ · البداية',
-          scene1Num: '٠١',
-          scene1Title: 'مساءٌ هادئٌ في قرية الندى',
-          scene1P1: 'عند حافةِ غابةِ الصنوبر، حيث يعبرُ النهرُ الصغيرُ تحت الجسرِ الخشبيّ العتيق، كان القنفذُ سِراجٌ يرتّبُ حقيبتَهُ الجلديةَ المليئةَ بالمساميرِ والخيوط. وبجوارهِ على درابزينِ الجسر، وقفت العصفورةُ ريم تراقبُ قرصَ الشمسِ وهو يميلُ نحو الغروب.',
-          scene1P2: 'في كلّ مساء، يضيءُ «فانوسُ الجسر» النحاسيُّ الكبيرُ تلقائيّاً ليُرشدَ حيواناتِ الغابةِ العائدةَ إلى بيوتها قبل أن يغمرَ الضبابُ الخريفيُّ الممرّات.',
-          scene2Badge: 'المقطع ٢ · المشكلة',
-          scene2Num: '٠٢',
-          scene2Title: 'المشكلة: انطفاءُ الفانوس وسط الضباب',
-          scene2P1: 'فجأةً، هبّت نسمةٌ باردةٌ من أعالي الوادي، فارتعشَ ضوءُ الفانوسِ ثمّ انطفأ تماماً! وسرعان ما تسلّل الضبابُ الكثيفُ فوق الجسر، فسمع الصديقانِ همساً خائفاً من الضفةِ الأخرى: لقد ضلّت صغارُ السناجبِ طريقَ العودةِ إلى أوكارها.',
-          scene2Note: '<strong>المحاولة الأولى لم تنجح:</strong> حاول سِراجٌ إشعالَ الفانوسِ بأعوادِ الجوز اليابسة، بينما رفرفَت ريمُ بجناحيها لتحميَ الشرارة، لكنّ الريحَ الباردةَ أطفأتها في كلّ مرّة.',
-          scene3Badge: 'المقطع ٣ · الحلّ',
-          scene3Num: '٠٣',
-          scene3Title: 'الحلّ: فكرةُ الجدّ وتعاونُ الصديقين',
-          scene3P1: 'اقتربَ الجدّ حكيمٌ بخطواتِهِ الهادئةِ وقال: «في أعلى شجرةِ الصنوبر العجوز، تُحفظُ بلّورةُ العسلِ الذهبية؛ فهي تختزنُ ضوءَ النهارِ ولا تنطفئ بالريح». لكنّ مشكلةً جديدةً ظهرت: سِراجٌ لا يقدرُ على تسلّقِ الشجرة، وريمُ صغيرةٌ لا تقوى على حملِ البلّورة وحدها!',
-          scene3Note: '<strong>توزيع الأدوار:</strong> أخرجَ سِراجٌ خيطاً متيناً من لحاء الشجر، فحملتْه ريمُ وحلّقت إلى الغصنِ العالي لتربطَ البلّورةَ بإحكام، ثمّ أمسكَ سِراجٌ بالطرفِ الآخر من الأرض وأنزلَها ببطءٍ وأمان، ووضعَها داخلَ الفانوسِ الزجاجيّ.',
-          scene4Badge: 'المقطع ٤ · النهاية',
-          scene4Num: '٠٤',
-          scene4Title: 'النهاية المفسّرة: نورُ التعاون',
-          scene4P1: 'في اللحظةِ التي أُغلقَ فيها بابُ الفانوس، انبعثَ نورٌ ذهبيٌّ دافئٌ اخترقَ الضبابَ فوق النهر، فابتسمت صغارُ السناجبِ وركضت فوق الجسرِ عائدةً إلى بيوتها سالمة.',
-          endingExplainTitle: 'لماذا نجح الأصدقاء؟ (تفسير النهاية)',
-          endingExplainBody: 'لم تنجح الخطةُ لأنّ أحدهم كان الأقوى، بل لأنّ كلَّ فردٍ قدّمَ ما يُتقنه: <strong>الجدّ حكيم</strong> قدّم الخبرةَ والمعرفة، و<strong>ريم</strong> قدّمت القدرةَ على الطيرانِ والوصولِ للأعلى، و<strong>سِراج</strong> قدّم الثباتَ والقدرةَ على الحملِ والتركيب. وهكذا صار فانوسُ الجسر رمزاً للتعاون في قرية الندى.'
+          p1: 'في أمسيةٍ خريفيةٍ دافئةٍ قبل غروب الشمس بساعة، كانت قريةُ «الندى» الهادئةُ عند حافةِ غابةِ الصنوبر تستعدُّ لاستقبالِ المساء، حين يبدأُ الضبابُ الخفيفُ بالنزولِ فوق النهرِ الصغيرِ والجسرِ الخشبيّ العتيق. هناك، على درابزينِ الجسر، كان القنفذُ سِراجٌ يرتّبُ حقيبتَهُ الجلديةَ المليئةَ بالمساميرِ والخيوطِ، وبجوارهِ وقفت صديقتُهُ العصفورةُ ريم تراقبُ قرصَ الشمسِ وهو يميلُ نحو الغروب. وفي كلّ مساء، كان «فانوسُ الجسر» النحاسيُّ الكبيرُ يضيءُ ليُرشدَ حيواناتِ الغابةِ العائدةَ إلى بيوتها قبل حلولِ الظلام.',
+          p2: 'وفجأةً، هبّت نسمةٌ باردةٌ من أعالي الوادي، فارتعشَ ضوءُ الفانوسِ ثمّ انطفأ تماماً! وسرعان ما تسلّل الضبابُ الكثيفُ فوق الجسر، فسمع الصديقانِ همساً خائفاً من الضفةِ الأخرى؛ لقد ضلّت صغارُ السناجبِ طريقَ العودةِ إلى أوكارها. حاول سِراجٌ إشعالَ الفانوسِ بأعوادِ الجوزِ اليابسةِ، بينما رفرفَت ريمُ بجناحيها لتحميَ الشرارةَ، لكنّ الريحَ الباردةَ أطفأتها في كلّ مرّة.',
+          p3: 'عندئذٍ اقتربَ الجدُّ حكيمٌ، وهو سلحفاةٌ عجوزٌ يعرفُ أسرارَ الوادي، وقالَ بهدوء: «في أعلى شجرةِ الصنوبرِ العجوز، تُحفظُ بلّورةُ العسلِ الذهبية؛ فهي تختزنُ ضوءَ النهارِ ولا تنطفئ بالريح». غيرَ أنّ مشكلةً جديدةً ظهرت أمامهما؛ فسِراجٌ لا يقدرُ على تسلّقِ الشجرةِ العاليةِ، وريمُ صغيرةٌ لا تقوى على حملِ البلّورةِ وحدها!',
+          p4: 'فكّر الصديقانِ معاً وقرّرا التعاونَ وتوزيعَ الأدوار: أخرجَ سِراجٌ خيطاً متيناً من لحاءِ الشجر، فحملتْه ريمُ وحلّقت إلى الغصنِ العالي لتربطَ البلّورةَ بإحكام، ثمّ أمسكَ سِراجٌ بالطرفِ الآخرِ من الأرضِ وأنزلَها ببطءٍ وأمان، ووضعَها داخلَ الفانوسِ الزجاجيّ المحميّ من الريح.',
+          p5: 'في اللحظةِ التي أُغلقَ فيها بابُ الفانوس، انبعثَ نورٌ ذهبيٌّ دافئٌ اخترقَ الضبابَ فوق النهر، فابتسمت صغارُ السناجبِ وركضت فوق الجسرِ عائدةً إلى بيوتها سالمة. ولم تنجحِ الخطةُ لأنّ أحدهم كان الأقوى، بل لأنّ كلَّ فردٍ قدّمَ ما يُتقنه: فالجدُّ حكيمٌ قدّمَ الخبرةَ والمعرفة، وريمُ قدّمت القدرةَ على الطيرانِ والوصولِ للأعلى، وسِراجٌ قدّمَ الثباتَ والقدرةَ على الحملِ والتركيب؛ وهكذا صار فانوسُ الجسرِ منذُ ذلك المساءِ رمزاً للتعاونِ في قريةِ الندى.'
         },
         en: {
           docTitle: 'Siraj the Hedgehog and the Valley Lantern',
           brandTitle: 'Tales of Dewdrop Village',
-          brandSubtitle: 'An illustrated single-page story',
+          brandSubtitle: 'A short story on a single page',
           readTime: '4 min read',
           langBtnText: 'العربية',
           langBtnAria: 'تبديل اللغة إلى العربية',
-          motionPause: 'Pause motion',
-          motionPlay: 'Play motion',
           ageBadge: 'For readers ages 10 – 12',
           storyTitle: 'Siraj the Hedgehog and the Valley Lantern',
-          storyIntro: 'A story about curiosity and teamwork—and how two very different friends saved a whole village before nightfall.',
-          placeTitle: 'Setting',
-          placeBody: 'Quiet Dewdrop Village at the edge of the pine forest, right beside the little stream and the old wooden bridge.',
-          timeTitle: 'Time',
-          timeBody: 'A warm autumn evening one hour before sunset, just as cool mist begins to drift down into the valley.',
-          charsTitle: 'Characters',
-          charsBody: '<strong>Siraj</strong> (a curious hedgehog who loves fixing things), <strong>Reem</strong> (a quick-thinking songbird), and <strong>Grandpa Hakim</strong> (a wise old tortoise).',
-          scene1Badge: 'Scene 1 · Beginning',
-          scene1Num: '01',
-          scene1Title: 'A Quiet Evening in Dewdrop Village',
-          scene1P1: 'At the edge of the pine forest, where the little stream flows beneath the old wooden bridge, Siraj the hedgehog was organizing his leather satchel full of tacks and twine. Beside him on the bridge rail, Reem the songbird watched the sun dip toward the horizon.',
-          scene1P2: 'Every evening, the large brass Bridge Lantern lit up automatically to guide the forest animals safely home before the autumn mist covered the paths.',
-          scene2Badge: 'Scene 2 · Problem',
-          scene2Num: '02',
-          scene2Title: 'The Problem: A Dark Lantern in the Mist',
-          scene2P1: 'Suddenly, a chilly gust swept down from the upper valley. The lantern flickered—and went completely dark! Thick mist quickly crept across the bridge, and the two friends heard worried whispers from the far bank: the young squirrels had lost their way home.',
-          scene2Note: '<strong>First attempt failed:</strong> Siraj tried lighting the lantern with dry walnut twigs while Reem fluttered her wings to shield the spark, but the cold wind blew it out every single time.',
-          scene3Badge: 'Scene 3 · Solution',
-          scene3Num: '03',
-          scene3Title: 'The Solution: Grandpa’s Idea & Teamwork',
-          scene3P1: 'Grandpa Hakim walked up calmly and said, “At the top of the old pine tree hangs the Golden Honey Crystal. It stores daylight and never blows out in the wind.” But a new problem appeared: Siraj could not climb the tall tree, and Reem was too small to carry the crystal alone!',
-          scene3Note: '<strong>Sharing the work:</strong> Siraj pulled out a sturdy bark cord. Reem flew up to tie it securely around the crystal, while Siraj held the other end on the ground, gently lowered it to safety, and placed it inside the glass lantern.',
-          scene4Badge: 'Scene 4 · Ending',
-          scene4Num: '04',
-          scene4Title: 'Explained Ending: The Light of Teamwork',
-          scene4P1: 'The moment the lantern door clicked shut, a warm golden beam pierced through the mist above the stream. The young squirrels smiled and scampered across the bridge safely back to their burrows.',
-          endingExplainTitle: 'Why did the friends succeed? (Ending Explained)',
-          endingExplainBody: 'The plan did not work because one friend was the strongest—it worked because each contributed what they did best: <strong>Grandpa Hakim</strong> brought wisdom and knowledge, <strong>Reem</strong> brought flight and reach, and <strong>Siraj</strong> brought steady strength and craftsmanship. From that evening on, the Bridge Lantern stood as a symbol of teamwork in Dewdrop Village.'
+          p1: 'On a warm autumn evening one hour before sunset, quiet Dewdrop Village at the edge of the pine forest was getting ready for dusk, just as light mist began to drift over the little stream and the old wooden bridge. There, on the bridge rail, Siraj the hedgehog was organizing his leather satchel full of tacks and twine, while his friend Reem the songbird watched the sun dip toward the horizon. Every evening, the large brass Bridge Lantern lit up to guide the forest animals safely home before nightfall.',
+          p2: 'Suddenly, a chilly gust swept down from the upper valley. The lantern flickered—and went completely dark! Thick mist quickly crept across the bridge, and the two friends heard worried whispers from the far bank: the young squirrels had lost their way back to their burrows. Siraj tried lighting the lantern with dry walnut twigs while Reem fluttered her wings to shield the spark, but the cold wind blew it out every single time.',
+          p3: 'Just then, Grandpa Hakim—a wise old tortoise who knew the secrets of the valley—walked up calmly and said, “At the top of the old pine tree hangs the Golden Honey Crystal. It stores daylight and never blows out in the wind.” Yet a new problem stood in their way: Siraj could not climb the tall tree, and Reem was too small to carry the heavy crystal alone!',
+          p4: 'The two friends thought together and decided to share the work. Siraj pulled out a sturdy bark cord from his satchel. Reem carried it into the air and flew up to the high branch to tie it securely around the crystal, while Siraj held the other end from the ground, gently lowered the glowing crystal to safety, and placed it inside the glass lantern shielded from the wind.',
+          p5: 'The moment the lantern door clicked shut, a warm golden beam pierced through the mist above the stream. The young squirrels smiled and scampered across the bridge safely home. The plan did not succeed because any one of them was the strongest—it worked because each contributed what they did best: Grandpa Hakim shared his wisdom, Reem used her wings to reach the heights, and Siraj brought steady strength and craftsmanship. From that evening on, the Bridge Lantern stood as a symbol of teamwork in Dewdrop Village.'
         }
       };
 
@@ -544,41 +276,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (t[key] !== undefined) el.textContent = t[key];
         });
 
-        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-          const key = el.getAttribute('data-i18n-html');
-          if (t[key] !== undefined) el.innerHTML = t[key];
-        });
-
         if (langLabel && langBtn) {
           langLabel.textContent = t.langBtnText;
           langBtn.setAttribute('aria-label', t.langBtnAria);
-        }
-
-        if (motionLabel) {
-          motionLabel.textContent = playing ? t.motionPause : t.motionPlay;
         }
       }
 
       if (langBtn) {
         langBtn.addEventListener('click', function () {
           applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-        });
-      }
-
-      if (motionBtn && root && motionIcon && motionLabel) {
-        motionBtn.addEventListener('click', function () {
-          playing = !playing;
-          motionBtn.setAttribute('aria-pressed', String(playing));
-          const t = copy[currentLang];
-          if (playing) {
-            root.classList.remove('motion-paused');
-            motionIcon.textContent = 'pause_circle';
-            motionLabel.textContent = t.motionPause;
-          } else {
-            root.classList.add('motion-paused');
-            motionIcon.textContent = 'play_circle';
-            motionLabel.textContent = t.motionPlay;
-          }
         });
       }
     })();
